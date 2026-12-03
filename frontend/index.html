@@ -3,11 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="StyleSheet" href="index.css"> 
+    <title>User Profile</title>
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <h1>Hello I'm K Chanakya </h1>
-<script src="index.js"></script>
+    <main class="card">
+        <img src="john.png" alt="John doe" id="user-image">
+        <h3 id="user-name">john doe</h3>
+        <p id="user-gender">male</p>
+        <button id="button1" onclick="toggleUser()">Toggle Button</button>
+        <button id="button2" onclick="randomUser()">Random user</button>
+        <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script src="index.js"></script>
 </body>
 </html>
