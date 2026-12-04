@@ -31,6 +31,13 @@ body{
     border-radius: 7px;
     margin-bottom: 10px;
 }
+#button3{
+    margin-top: 10px;
+    width: 70%;
+    padding: 5px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+}   
 .card button:hover{
     background-color: rgb(219, 123, 22);
 }

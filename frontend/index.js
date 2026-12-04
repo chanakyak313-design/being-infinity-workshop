@@ -14,8 +14,13 @@ var users = [
 var currentUserIndex = 0;
 
 function displayUser(name, gender, image) {
-    document.getElementById("user-image").src = image;
-    document.getElementById("user-image").alt = name;
+    var userImage = document.getElementById("user-image");
+    if (image) {
+        userImage.src = image;
+    } else {
+        userImage.removeAttribute("src");
+    }
+    userImage.alt = name;
     document.getElementById("user-name").textContent = name;
     document.getElementById("user-gender").textContent = gender;
 }
@@ -48,6 +53,33 @@ async function randomUser() {
         }
 
         displayUser(result.name.first + " " + result.name.last, result.gender, result.picture.large);
+        status.textContent = "";
+    } catch (error) {
+        status.textContent = "Could not load a random user. Please try again.";
+        console.error(error);
+    } finally {
+        button.disabled = false;
+    }
+}
+async function myrandomuser() {
+    var status = document.getElementById("status");
+    var button = document.getElementById("button3");
+
+    button.disabled = true;
+    status.textContent = "Loading a random user...";
+
+    try {
+        var response = await fetch("/api/users/randomuser");
+        if (!response.ok) {
+            throw new Error("The users API returned an error.");
+        }
+
+        var user = await response.json();
+        if (!user || !user.name || !user.gender) {
+            throw new Error("The users API returned incomplete data.");
+        }
+
+        displayUser(user.name, user.gender, user.image);
         status.textContent = "";
     } catch (error) {
         status.textContent = "Could not load a random user. Please try again.";
